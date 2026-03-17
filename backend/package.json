@@ -1,0 +1,16 @@
+{
+  "name": "leaderboard-app",
+  "version": "1.0.0",
+  "description": "",
+  "private": "true",
+  "workspaces": [
+    "services/*"
+  ],
+  "scripts": {
+    "dev:leaderboard": "npm run dev --workspace=leaderboard-service",
+    "dev:game": "npm run dev --workspace=game-service"
+  },
+  "engines": {
+    "node": ">= 18.0.0"
+  }
+}

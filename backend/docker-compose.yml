@@ -1,0 +1,56 @@
+services:
+  redis-store:
+    image: redis:7-alpine
+    container_name: redis-store
+    ports:
+      - "6379:6379"
+    networks:
+      - leaderboard-net
+  
+  redis-insight:
+    image: redis/redisinsight:latest
+    ports:
+      - "5540:5540"
+    networks:
+      - leaderboard-net
+    depends_on:
+      - redis-store
+
+  leaderboard-service:
+    build: 
+      context: .
+      dockerfile: ./services/leaderboard-service/Dockerfile
+    env_file:
+      - ./services/leaderboard-service/.env
+    # environment:
+    #   - REDIS_HOST=redis-store
+    #   - PORT=4000
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      - redis-store
+    ports:
+      - "4000:4000"
+    networks:
+      - leaderboard-net
+  
+  game-simulator:
+    build:
+      context: .
+      dockerfile: ./services/game-service/Dockerfile
+    command: npm run dev -w game-service
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - LEADERBOARD_API_URL=http://leaderboard-service:4000/v1/scores
+      - UPDATE_INTERVAL=1000
+    depends_on:
+      - leaderboard-service
+    networks:
+      - leaderboard-net
+
+networks:
+  leaderboard-net:
+    driver: bridge

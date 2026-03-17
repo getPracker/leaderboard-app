@@ -1,0 +1,20 @@
+{
+  "name": "game-service",
+  "version": "1.0.0",
+  "description": "Simulates game wins and score updates",
+  "main": "src/simulator.ts",
+  "scripts": {
+    "dev": "ts-node src/simulator.ts",
+    "start": "node dist/simulator.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "axios": "^1.13.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
